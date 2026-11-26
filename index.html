@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Daylist — Your simple to-do list</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daylist home"><span class="brand-mark" aria-hidden="true">✓</span> daylist</a>
+      <span class="local-note"><span class="save-dot" aria-hidden="true"></span> Saved on this device</span>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow" id="today-label">YOUR DAY</p>
+      <h1 id="page-title">Make room for<br><span>what matters.</span></h1>
+      <p class="subtitle">A little progress adds up. What would you like to get done?</p>
+    </section>
+
+    <section class="todo-card" aria-label="To-do list">
+      <form class="add-form" id="todo-form">
+        <label class="visually-hidden" for="todo-input">Add a task</label>
+        <span class="plus-icon" aria-hidden="true">＋</span>
+        <input id="todo-input" name="task" type="text" maxlength="180" placeholder="Add a task to your list…" autocomplete="off" required>
+        <button class="add-button" type="submit">Add task <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <div class="list-toolbar">
+        <p class="task-count" id="task-count" aria-live="polite">0 tasks left</p>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
+        </div>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="Tasks"></ul>
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">✳</div>
+        <p class="empty-title">Your list is clear.</p>
+        <p class="empty-copy">Add a task above and take it one step at a time.</p>
+      </div>
+
+      <footer class="list-footer">
+        <span id="completion-summary">Small steps, steady progress.</span>
+        <button type="button" class="clear-button" id="clear-completed" hidden>Clear completed</button>
+      </footer>
+    </section>
+
+    <p class="privacy-note"><span aria-hidden="true">🔒</span> Your tasks stay private and are saved in this browser.</p>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
